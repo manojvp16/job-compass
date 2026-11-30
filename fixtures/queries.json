@@ -1,0 +1,10 @@
+[
+  {"query": "tool calling assistants with session memory", "kind": "internship", "relevant": ["agent-intern", "agent-remote", "eval-intern"]},
+  {"query": "document question answering PDF citations", "mode": "remote", "relevant": ["rag-intern"]},
+  {"query": "semantic search vector similarity", "relevant": ["search-intern", "search-full"]},
+  {"query": "ETL event data pipelines", "city": "Pune", "kind": "internship", "relevant": ["data-intern"]},
+  {"query": "FastAPI marketplace database", "kind": "internship", "relevant": ["backend-intern"]},
+  {"query": "candidate personalization and ranking", "kind": "internship", "relevant": ["rec-intern"]},
+  {"query": "citation accuracy and tool call evaluation", "mode": "remote", "relevant": ["eval-intern", "agent-remote", "rag-intern"]},
+  {"query": "authentication Spring Boot APIs", "city": "Bengaluru", "relevant": ["backend-java"]}
+]

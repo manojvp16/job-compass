@@ -1,0 +1,275 @@
+[
+  {
+    "id": "agent-intern",
+    "title": "AI Agent Engineer Intern",
+    "company": "Demo Studio 01",
+    "city": "Bengaluru",
+    "mode": "hybrid",
+    "kind": "internship",
+    "skills": [
+      "Python",
+      "FastAPI",
+      "LLMs",
+      "SQL"
+    ],
+    "description": "Build tool-calling assistants, persist session memory, and validate structured responses.",
+    "url": "https://example.com/jobs/agent-intern"
+  },
+  {
+    "id": "agent-remote",
+    "title": "LLM Applications Intern",
+    "company": "Demo Studio 02",
+    "city": "Pune",
+    "mode": "remote",
+    "kind": "internship",
+    "skills": [
+      "Python",
+      "LLMs",
+      "Embeddings",
+      "Docker"
+    ],
+    "description": "Build career agents and evaluate tool use, grounded answers, and retrieval failures.",
+    "url": "https://example.com/jobs/agent-remote"
+  },
+  {
+    "id": "agent-senior",
+    "title": "Senior AI Agent Engineer",
+    "company": "Demo Studio 03",
+    "city": "Bengaluru",
+    "mode": "hybrid",
+    "kind": "full-time",
+    "skills": [
+      "Python",
+      "LLMs",
+      "Kubernetes",
+      "Rust"
+    ],
+    "description": "Own production AI agents and lead infrastructure design.",
+    "url": "https://example.com/jobs/agent-senior"
+  },
+  {
+    "id": "search-intern",
+    "title": "Search Relevance Intern",
+    "company": "Demo Studio 04",
+    "city": "Gurugram",
+    "mode": "onsite",
+    "kind": "internship",
+    "skills": [
+      "Python",
+      "SQL",
+      "Embeddings"
+    ],
+    "description": "Improve semantic search with hybrid retrieval, vector similarity, and ranking metrics.",
+    "url": "https://example.com/jobs/search-intern"
+  },
+  {
+    "id": "search-remote",
+    "title": "Information Retrieval Intern",
+    "company": "Demo Studio 05",
+    "city": "Pune",
+    "mode": "remote",
+    "kind": "internship",
+    "skills": [
+      "Python",
+      "SQL",
+      "Elasticsearch"
+    ],
+    "description": "Build a relevance benchmark for job search and tune lexical retrieval with BM25.",
+    "url": "https://example.com/jobs/search-remote"
+  },
+  {
+    "id": "search-full",
+    "title": "Search Backend Engineer",
+    "company": "Demo Studio 06",
+    "city": "Bengaluru",
+    "mode": "hybrid",
+    "kind": "full-time",
+    "skills": [
+      "Go",
+      "Elasticsearch",
+      "Kubernetes"
+    ],
+    "description": "Scale semantic search and index refreshed listings with dense vectors.",
+    "url": "https://example.com/jobs/search-full"
+  },
+  {
+    "id": "rec-intern",
+    "title": "Recommendations Engineer Intern",
+    "company": "Demo Studio 07",
+    "city": "Bengaluru",
+    "mode": "hybrid",
+    "kind": "internship",
+    "skills": [
+      "Python",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "description": "Match candidates to internships with personalization, feature engineering, and ranking.",
+    "url": "https://example.com/jobs/rec-intern"
+  },
+  {
+    "id": "rec-full",
+    "title": "Personalization Engineer",
+    "company": "Demo Studio 08",
+    "city": "Gurugram",
+    "mode": "onsite",
+    "kind": "full-time",
+    "skills": [
+      "Python",
+      "Spark",
+      "SQL"
+    ],
+    "description": "Build a recommender for consumer content and evaluate ranking quality.",
+    "url": "https://example.com/jobs/rec-full"
+  },
+  {
+    "id": "data-intern",
+    "title": "Data Engineering Intern",
+    "company": "Demo Studio 09",
+    "city": "Pune",
+    "mode": "onsite",
+    "kind": "internship",
+    "skills": [
+      "Python",
+      "SQL",
+      "Pandas"
+    ],
+    "description": "Build ETL pipelines and validate event data for downstream analytics.",
+    "url": "https://example.com/jobs/data-intern"
+  },
+  {
+    "id": "data-remote",
+    "title": "Analytics Engineering Intern",
+    "company": "Demo Studio 10",
+    "city": "Bengaluru",
+    "mode": "remote",
+    "kind": "internship",
+    "skills": [
+      "SQL",
+      "dbt",
+      "Python"
+    ],
+    "description": "Transform warehouse datasets for dashboards and model data quality.",
+    "url": "https://example.com/jobs/data-remote"
+  },
+  {
+    "id": "backend-intern",
+    "title": "Python Backend Intern",
+    "company": "Demo Studio 11",
+    "city": "Gurugram",
+    "mode": "hybrid",
+    "kind": "internship",
+    "skills": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL"
+    ],
+    "description": "Ship APIs, database migrations, and rate limits for a marketplace.",
+    "url": "https://example.com/jobs/backend-intern"
+  },
+  {
+    "id": "backend-java",
+    "title": "Java Backend Intern",
+    "company": "Demo Studio 12",
+    "city": "Bengaluru",
+    "mode": "onsite",
+    "kind": "internship",
+    "skills": [
+      "Java",
+      "Spring Boot",
+      "PostgreSQL"
+    ],
+    "description": "Implement platform APIs and authentication.",
+    "url": "https://example.com/jobs/backend-java"
+  },
+  {
+    "id": "rag-intern",
+    "title": "Document AI Intern",
+    "company": "Demo Studio 13",
+    "city": "Bengaluru",
+    "mode": "remote",
+    "kind": "internship",
+    "skills": [
+      "Python",
+      "Embeddings",
+      "OCR",
+      "LLMs"
+    ],
+    "description": "Build document question answering with RAG, searchable evidence, and PDF citations.",
+    "url": "https://example.com/jobs/rag-intern"
+  },
+  {
+    "id": "eval-intern",
+    "title": "LLM Evaluation Intern",
+    "company": "Demo Studio 14",
+    "city": "Gurugram",
+    "mode": "remote",
+    "kind": "internship",
+    "skills": [
+      "Python",
+      "LLMs",
+      "Pytest"
+    ],
+    "description": "Create evaluation datasets for agent tool calls, schema validity, and citation accuracy.",
+    "url": "https://example.com/jobs/eval-intern"
+  },
+  {
+    "id": "design-intern",
+    "title": "Product Design Intern",
+    "company": "Demo Studio 15",
+    "city": "Pune",
+    "mode": "remote",
+    "kind": "internship",
+    "skills": [
+      "Figma",
+      "Research"
+    ],
+    "description": "Prototype onboarding and run usability interviews.",
+    "url": "https://example.com/jobs/design-intern"
+  },
+  {
+    "id": "frontend-intern",
+    "title": "Frontend Intern",
+    "company": "Demo Studio 16",
+    "city": "Bengaluru",
+    "mode": "hybrid",
+    "kind": "internship",
+    "skills": [
+      "React",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "Build responsive dashboards and accessible interfaces.",
+    "url": "https://example.com/jobs/frontend-intern"
+  },
+  {
+    "id": "ml-intern",
+    "title": "Applied ML Intern",
+    "company": "Demo Studio 17",
+    "city": "Gurugram",
+    "mode": "onsite",
+    "kind": "internship",
+    "skills": [
+      "Python",
+      "Scikit-learn",
+      "SQL"
+    ],
+    "description": "Train classifiers and measure calibration and F1.",
+    "url": "https://example.com/jobs/ml-intern"
+  },
+  {
+    "id": "devops-full",
+    "title": "Cloud Platform Engineer",
+    "company": "Demo Studio 18",
+    "city": "Pune",
+    "mode": "remote",
+    "kind": "full-time",
+    "skills": [
+      "Docker",
+      "Kubernetes",
+      "AWS"
+    ],
+    "description": "Maintain deployment pipelines and observe production services.",
+    "url": "https://example.com/jobs/devops-full"
+  }
+]
