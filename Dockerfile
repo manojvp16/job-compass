@@ -12,4 +12,4 @@ COPY --chown=compass:compass fixtures ./fixtures
 USER compass
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s CMD ["python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
-CMD ["uvicorn", "compass.api:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "python -m compass.ingest fixtures/jobs.json && exec python -m uvicorn compass.api:app --host 0.0.0.0 --port ${PORT:-8000}"]
