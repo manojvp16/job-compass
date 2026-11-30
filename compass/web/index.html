@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Compass</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #10263a;
+    --muted: #486078;
+    --accent: #155649;
+    --line: #cbd7df;
+    --paper: #fff;
+    font: 16px/1.5 system-ui, sans-serif;
+    background: #edf3f5;
+    color: var(--ink);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -.05em; line-height: 1.1; }
+  h2 { font-size: 1.4rem; letter-spacing: -.03em; }
+  h3 { font-size: 1.15rem; }
+  header { background: #10263a; color: #fff; }
+  .wrap { width: min(72rem, calc(100% - 2rem)); margin-inline: auto; }
+  .masthead { padding-block: clamp(2rem, 5vw, 3.5rem); }
+  .masthead p { color: #cee1ec; margin-top: .5rem; }
+  main { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: 1.25rem; padding-block: 1.5rem 3rem; align-items: start; }
+  .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 3vw, 1.5rem); min-width: 0; }
+  label { display: block; font-weight: 650; margin: .85rem 0 .3rem; }
+  input, select, textarea { display: block; width: 100%; border: 1px solid #879daf; border-radius: .45rem; padding: .58rem .65rem; color: var(--ink); background: var(--paper); font: inherit; }
+  textarea { resize: vertical; }
+  button { font: inherit; font-weight: 650; cursor: pointer; border-radius: .5rem; padding: .58rem .85rem; border: 1px solid var(--accent); background: var(--accent); color: #fff; }
+  button:disabled { opacity: .55; cursor: wait; }
+  button.secondary { background: #fff; color: var(--accent); }
+  :focus-visible { outline: 3px solid #006eae; outline-offset: 3px; }
+  .note, .meta { font-size: .9rem; color: var(--muted); }
+  .note { margin-top: .45rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-top: .8rem; }
+  #status { margin-top: .65rem; color: var(--muted); }
+  #status.error { color: #9a2525; }
+  #conversation { display: grid; gap: 1rem; }
+  .turn { border-bottom: 1px solid var(--line); padding: .85rem 0 1rem; overflow-wrap: anywhere; }
+  .question { font-weight: 700; margin-bottom: .45rem; }
+  .answer { white-space: pre-wrap; }
+  .turn .meta { margin-top: .35rem; }
+  .results { display: grid; gap: .65rem; margin-top: .8rem; }
+  .job { border: 1px solid var(--line); padding: .85rem; border-radius: .7rem; background: #f7fafb; }
+  .job p { margin-top: .32rem; }
+  .job a { display: inline-block; color: var(--accent); font-weight: 650; margin-top: .5rem; }
+  .skills { color: var(--accent); font-weight: 600; }
+  @media (max-width: 48rem) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><div class="wrap masthead">
+  <h1>Job Compass</h1>
+  <p>Find early-career roles and see how your skills match.</p>
+</div></header>
+<main class="wrap">
+  <section class="panel" aria-labelledby="profile-title">
+    <h2 id="profile-title">Your preferences</h2>
+    <label for="skills">Skills</label>
+    <input id="skills" maxlength="2550" placeholder="Python, FastAPI, SQL, OCR" aria-describedby="skill-hint">
+    <p id="skill-hint" class="note">Separate skills with commas.</p>
+    <label for="city">City</label>
+    <input id="city" maxlength="100" placeholder="Any city">
+    <label for="mode">Work mode</label>
+    <select id="mode">
+      <option value="">Any work mode</option>
+      <option value="remote">Remote</option>
+      <option value="hybrid">Hybrid</option>
+      <option value="onsite">On-site</option>
+    </select>
+    <label for="kind">Employment type</label>
+    <select id="kind">
+      <option value="">Any employment type</option>
+      <option value="internship">Internship</option>
+      <option value="full-time">Full-time</option>
+    </select>
+    <p class="note">Preferences apply when you send a message.</p>
+  </section>
+  <section class="panel" aria-labelledby="search-title">
+    <h2 id="search-title">Search assistant</h2>
+    <p class="note">This demo uses fictional job listings.</p>
+    <div id="conversation" aria-label="Conversation"></div>
+    <form id="chat">
+      <label for="message">Ask about jobs</label>
+      <textarea id="message" maxlength="500" required rows="2" placeholder="Find document question answering and PDF citations"></textarea>
+      <div class="actions">
+        <button id="send" type="submit">Send</button>
+        <button id="sample" class="secondary" type="button">Use sample search</button>
+      </div>
+      <p id="status" role="status"></p>
+    </form>
+  </section>
+</main>
+<script>
+  const get = (id) => document.getElementById(id);
+  const fields = ["skills", "city", "mode", "kind"].map(get);
+  const message = get("message");
+  const sample = get("sample");
+  const send = get("send");
+  const status = get("status");
+  const conversation = get("conversation");
+  let sessionId;
+  let savedProfile;
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function preferences() {
+    const skills = get("skills").value.split(",").map((value) => value.trim()).filter(Boolean);
+    if (skills.length > 25 || skills.some((skill) => skill.length > 100)) {
+      throw new Error("Enter up to 25 skills, with up to 100 characters per skill.");
+    }
+    return {
+      skills: [...new Set(skills)],
+      city: get("city").value.trim() || null,
+      mode: get("mode").value || null,
+      kind: get("kind").value || null,
+    };
+  }
+
+  async function request(path, method, payload) {
+    const response = await fetch(path, {
+      method,
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) {
+      const error = new Error("Job Compass could not complete the request. Please try again.");
+      error.status = response.status;
+      throw error;
+    }
+    return response.json();
+  }
+
+  async function syncProfile(profile) {
+    const serialized = JSON.stringify(profile);
+    if (!sessionId) {
+      const session = await request("/sessions", "POST", profile);
+      sessionId = session.session_id;
+    } else if (savedProfile !== serialized) {
+      await request(`/sessions/${sessionId}/profile`, "PUT", profile);
+    }
+    savedProfile = serialized;
+  }
+
+  function jobCard(match) {
+    const {job, matched_skills: matched, skills_to_review: review} = match;
+    const card = element("article", "", "job");
+    card.append(
+      element("h3", job.title),
+      element("p", [job.company, job.city, job.mode, job.kind].join(" · "), "meta"),
+      element("p", job.description),
+      element("p", matched.length ? `Matched skills · ${matched.join(", ")}` : "No listed skills matched", "skills"),
+    );
+    if (review.length) card.append(element("p", `Skills to review · ${review.join(", ")}`));
+    const url = new URL(job.url);
+    if (["https:", "http:"].includes(url.protocol) && url.hostname !== "example.com") {
+      const link = element("a", "View listing");
+      link.href = url.href;
+      card.append(link);
+    }
+    return card;
+  }
+
+  function showTurn(question, reply) {
+    const turn = element("section", "", "turn");
+    const engine = {llm: "AI answer", offline: "Offline search", fallback: "Search results · AI answer unavailable"};
+    turn.append(element("h3", question, "question"),
+      element("p", reply.answer, "answer"), element("p", engine[reply.engine], "meta"));
+    if (reply.matches.length) {
+      const results = element("div", "", "results");
+      for (const match of reply.matches) results.append(jobCard(match));
+      turn.append(results);
+    }
+    conversation.append(turn);
+  }
+
+  sample.addEventListener("click", () => {
+    message.value = conversation.childElementCount
+      ? "What about remote?"
+      : "Find document question answering and PDF citations";
+    message.focus();
+  });
+
+  get("chat").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const question = message.value.trim();
+    if (!question || send.disabled) return;
+    const controls = [...fields, message, sample, send];
+    for (const control of controls) control.disabled = true;
+    status.className = "";
+    status.textContent = "Searching listings…";
+    try {
+      await syncProfile(preferences());
+      const reply = await request(`/sessions/${sessionId}/chat`, "POST", {message: question});
+      showTurn(question, reply);
+      message.value = "";
+      sample.textContent = "Try a remote follow-up";
+      status.textContent = reply.matches.length
+        ? `Found ${reply.matches.length} ${reply.matches.length === 1 ? "match" : "matches"}.`
+        : "No matches found.";
+    } catch (error) {
+      status.className = "error";
+      status.textContent = error.message;
+      if (error.status === 404) {
+        sessionId = undefined;
+        status.textContent = "Your session expired. Send your search again to start a new one.";
+      }
+    } finally {
+      for (const control of controls) control.disabled = false;
+      message.focus();
+    }
+  });
+</script>
+</body>
+</html>

@@ -9,7 +9,9 @@ from .models import Chat, Match, Profile, Reply, Search
 from .provider import Provider
 from .search import rank
 from .store import connect, initialize
+from pathlib import Path
 
+from fastapi.responses import FileResponse
 
 def create_app(path=None, provider=None):
     path = path or os.getenv("COMPASS_DB", "data/compass.sqlite3")
@@ -21,7 +23,14 @@ def create_app(path=None, provider=None):
         yield
 
     app = FastAPI(title="Job Compass", version="0.1.0", lifespan=lifespan)
-
+    
+    @app.get("/", include_in_schema=False)
+    def home():
+        return FileResponse(
+            Path(__file__).with_name("web") / "index.html",
+            media_type="text/html",
+        )
+    
     def get_profile(db, session_id):
         row = db.execute("SELECT profile FROM sessions WHERE id=?", (session_id,)).fetchone()
         if row is None:
